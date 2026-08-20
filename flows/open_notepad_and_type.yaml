@@ -1,0 +1,47 @@
+# TRAE-computeruse 示例流程：Win+R 打开记事本 → 输入 "Hello 中国" → 点「文件」菜单
+# 运行：curl -X POST http://127.0.0.1:18765/flow/run -d '{"path":"flows/open_notepad_and_type.yaml"}'
+steps:
+  # 1) Win+R 打开运行框
+  - type: press
+    keys: ["win", "r"]
+
+  - type: wait
+    secs: 0.6
+
+  # 2) 输入 notepad.exe + 回车
+  - type: type
+    text: "notepad.exe"
+    mode: ascii
+
+  - type: press
+    keys: "enter"
+
+  # 3) 等记事本启动（OCR 看到「无标题」或「记事本」任意都表示窗口 OK）
+  - type: window_list
+    title_contains: "无标题 - 记事本"
+    limit: 3
+
+  - type: window_activate
+    title_contains: "无标题 - 记事本"
+
+  - type: wait
+    secs: 0.5
+
+  # 4) 粘贴中文输入（ASCII 不能直接打中文）
+  - type: type
+    text: "Hello 中国！🚀"
+    mode: paste
+
+  - type: press
+    keys: "enter"
+
+  - type: type
+    text: "—— TRAE-computeruse 自动化测试 ✅"
+    mode: paste
+
+  # 5) OCR 找「文件」菜单并点一下（如果没有会抛超时 → fail_fast 停止）
+  - type: click
+    mode: text
+    text: "文件"
+    timeout_sec: 10
+    min_confidence: 0.55

@@ -1,0 +1,47 @@
+# ===== TRAE-computeruse 忽略列表 =====
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenv / venv
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Service outputs
+screenshots/*
+!screenshots/.gitkeep
+templates/*
+!templates/.gitkeep
+flows/*.local.*
+flows/*.bak
+
+# Models / temp downloads (PaddleOCR 轻量模型首次会下到 ~/.paddleocr 不进仓库)
+*.pdparams
+*.pdmodel
+*.pdiparams
+*.pdimodel
+
+# Logs
+*.log
+logs/
+
+# PyInstaller
+build/
+dist/
+*.spec
